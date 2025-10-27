@@ -1,0 +1,48 @@
+1. Maven Surefire Plugin - Execute test cases
+2. Maven Compiler Plugin - Compile test cases and library code
+3. Maven failsafe Plugin - Parallel execution
+4. Cucumber Junit - Test Running (TestRunner file)
+5. Cucumber Java - io.cucumber.java - Given, When, Then import
+6. Selenium Java - Webdriver
+7. WebDriverManager - WebDriver initialize, manage
+8. Cucumber 6 Adapter - Reporting ? (tech.grasshopper)
+
+Pages - Will consist of private data member and public method to access
+that particular data member and constructor.
+2 concepts of OOPs are there , Data Hiding and Encapsulation
+This is also called Page Object Model
+Where page is LoginPage.java
+Object is username/password/any locator
+Multiple objects are stored - That's why we call it as object Repository/Container
+
+Factory -
+Inside a project which is responsible for automating an application like facebook.
+We will have multiple test class files.
+For each of the test class files, we should not have the line
+WebDriver driver = new EdgDriver();
+We have a single factory method which will be responsible for
+initializing the driver. That factory method is stored inside com.qa.factory.
+
+Utils -
+Inside this package we will have the classes which are responsible for
+emailing the report to a particular group of people or
+writing the logic to logging into Database.
+
+config.properties
+username
+password
+url
+browser
+db username
+db password
+db service name
+db hostname
+db port number
+
+SRC - Single Responsibility Concept
+Each class will be handling a single responsibility
+DriverFactory - Will return a WebDriver object which has facility of parallel execution
+across any of the 3 browsers (chrome, edge, safari)
+
+ConfigReader - will return a Properties object which has facility of
+reading the properties file
