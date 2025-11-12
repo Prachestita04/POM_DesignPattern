@@ -18,20 +18,20 @@ public class ApplicationHooks {
     Properties properties;
 
     @Before(order = 0)
-    public void getProperty(){
+    public void getProperty() {
         configReader = new ConfigReader();
         properties = configReader.initProperties();
     }
 
     @Before(order = 1)
-    public void launchBrowser(){
+    public void launchBrowser() {
         String browserName = properties.getProperty("browser");
         driverFactory = new DriverFactory();
         driver = driverFactory.initDriver(browserName);
     }
 
     @After(order = 0)
-    public void quitBrowser(){
+    public void quitBrowser() {
         driver.quit();
     }
 
@@ -39,9 +39,9 @@ public class ApplicationHooks {
     public void tearDown(Scenario scenario) {
         if (scenario.isFailed()) {
             //take screenshot:
-            String scName = scenario.getName().replace(" ","_");
+            String scName = scenario.getName().replace(" ", "_");
             byte[] sourcePath = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-            scenario.attach(sourcePath,"image/png",scName);
+            scenario.attach(sourcePath, "image/png", scName);
 
             /*
             In Selenium

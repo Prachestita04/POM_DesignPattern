@@ -13,25 +13,25 @@ public class LandingPage {
 
     private By tabsHeader = By.xpath("//ul[@class = 'top-menu']/li/a");
 
-    public LandingPage(WebDriver driver){
+    public LandingPage(WebDriver driver) {
         this.driver = driver;
     }
 
-    public Integer getTabsTotalCount(){
+    public Integer getTabsTotalCount() {
         return driver.findElements(tabsHeader).size();
     }
 
-    public List<String> getTabsList(){
+    public List<String> getTabsList() {
         List<WebElement> tabNames = driver.findElements(tabsHeader);
         List<String> tabsList = new ArrayList<>();
 
-        for (WebElement eachTab: tabNames){
+        for (WebElement eachTab : tabNames) {
             String tabText = eachTab.getText();
             System.out.println(tabText);
             tabsList.add(tabText);
         }
 
-        return  tabsList;
+        return tabsList;
     }
 
     public String getLandingPageTitle() {

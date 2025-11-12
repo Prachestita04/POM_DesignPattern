@@ -9,12 +9,12 @@ public class ConfigReader {
     private Properties properties;
     public static final String filePath = "C:\\Users\\user\\IdeaProjects\\CucumberPOM\\src\\test\\resources\\config\\config.properties";
 
-    public Properties initProperties(){
+    public Properties initProperties() {
         properties = new Properties();
-        try{
+        try {
             FileInputStream fileInputStream = new FileInputStream(filePath);
             properties.load(fileInputStream);
-        } catch (FileNotFoundException e){
+        } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
             e.printStackTrace();

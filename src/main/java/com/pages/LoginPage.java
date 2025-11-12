@@ -14,35 +14,36 @@ public class LoginPage {
     private By signInBtn = By.xpath("//input[@value = 'Log in']");
 
     //2. Constructor of page class
-    public LoginPage(WebDriver driver){
+    public LoginPage(WebDriver driver) {
         this.driver = driver;
     }
 
     //3. Page Actions : feature(behaviour) of page or basically page methods
-    public String getLoginPageTitle(){
+    public String getLoginPageTitle() {
         return driver.getTitle();
     }
 
-    public boolean isForgotPasswordLinkExists(){
+    public boolean isForgotPasswordLinkExists() {
         return driver.findElement(forgotPasswordLink).isDisplayed();
     }
 
-    public void enterUsername(String uName){
+    public void enterUsername(String uName) {
         driver.findElement(emailId).sendKeys(uName);
     }
 
-    public void enterPassword(String pwd){
+    public void enterPassword(String pwd) {
         driver.findElement(password).sendKeys(pwd);
     }
 
-    public void clickOnLogin(){
+    public void clickOnLogin() {
         driver.findElement(signInBtn).click();
     }
 
-    public void doLogin(String uName,String pwd){
+    public LandingPage doLogin(String uName, String pwd) {
         driver.findElement(emailId).sendKeys(uName);
         driver.findElement(password).sendKeys(pwd);
         driver.findElement(signInBtn).click();
         System.out.println("Login button clicked successfully");
+        return new LandingPage(driver);
     }
 }

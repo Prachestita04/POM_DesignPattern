@@ -1,6 +1,7 @@
 package com.qa.factory;
 
 import org.openqa.selenium.WebDriver;
+//import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.safari.SafariDriver;
@@ -12,10 +13,11 @@ public class DriverFactory {
     public WebDriver driver;
     public static ThreadLocal<WebDriver> threadLocal = new ThreadLocal<>();
 
-    public WebDriver initDriver(String browser){
-        System.out.println("Browser value is : "+browser);
-        if (browser.equals("chrome")){
-            driver = new ChromeDriver(); //* WebDriverManager.chromeDriver.setUp()
+    public WebDriver initDriver(String browser) {
+        System.out.println("Browser value is : " + browser);
+        if (browser.equals("chrome")) {
+            driver = new ChromeDriver();
+//        WebDriverManager.chromeDriver.setUp();
             threadLocal.set(driver);     // threadLocal.set(new ChromeDriver())
         } else if (browser.equals("edge")) {
             driver = new EdgeDriver();   //* WebDriverManager.edgeDriver.setUp()
@@ -24,7 +26,7 @@ public class DriverFactory {
             driver = new SafariDriver();   //* WebDriverManager.safariDriver.setUp()
             threadLocal.set(driver);     // threadLocal.set(new SafariDriver())
         } else {
-            System.out.println("Incorrect browser value " +browser);
+            System.out.println("Incorrect browser value " + browser);
         }
         getDriver().manage().window().maximize();
         getDriver().manage().deleteAllCookies();
@@ -34,7 +36,7 @@ public class DriverFactory {
         return getDriver();
     }
 
-    public static synchronized WebDriver getDriver(){
+    public static synchronized WebDriver getDriver() {
         return threadLocal.get();
     }
 }
